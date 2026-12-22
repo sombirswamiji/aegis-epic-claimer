@@ -1,0 +1,49 @@
+name: Aegis Daily Epic Claimer
+
+on:
+  schedule:
+    # 04:30 UTC = 10:00 AM IST every day
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: epic-daily-claim
+  cancel-in-progress: false
+
+jobs:
+  claim-free-games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium & OS dependencies
+        run: npx playwright install chromium --with-deps
+
+      - name: Run Epic Games Auto-Claimer & Send Telegram Report
+        env:
+          CI: 'true'
+          HEADLESS: 'false'
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EPIC_SESSIONS_B64: ${{ secrets.EPIC_SESSIONS_B64 }}
+        run: |
+          if [ -z "$EPIC_SESSIONS_B64" ]; then
+            echo "Warning: EPIC_SESSIONS_B64 secret is not set. Accounts will report NEEDS LOGIN."
+          fi
+          if command -v xvfb-run >/dev/null 2>&1; then
+            xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24" node index.js claim
+          else
+            HEADLESS=true node index.js claim
+          fi
