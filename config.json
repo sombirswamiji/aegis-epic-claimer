@@ -1,0 +1,13 @@
+{
+  "googleSheetWebAppUrl": "https://script.google.com/macros/s/AKfycbxDZCVYjgbk2xjPcv0ZZpx_i-AJU4kt_yobAUpyW0S0TLe0uK1TW193ZtMWE_IZXcKHNQ/exec",
+  "accountsCount": 3,
+  "accountLabels": {
+    "1": "sombirbtech@gmail.com",
+    "2": "8607535084.ss@gmail.com",
+    "3": "sonuswami12@gmail.com"
+  },
+  "discordWebhookUrl": "",
+  "checkSchedule": "0 10 * * *",
+  "logLevel": "info",
+  "listenerPollIntervalSeconds": 20
+}

@@ -1,0 +1,30 @@
+{
+  "name": "epic-games-claimer",
+  "version": "1.0.0",
+  "description": "Automatically claims Epic Games Store free games across 3 accounts and logs activity in a Google Sheet.",
+  "main": "index.js",
+  "scripts": {
+    "login": "node index.js login",
+    "claim": "node index.js claim",
+    "listener": "node index.js listener",
+    "schedule": "node index.js schedule",
+    "telegram-bot": "node index.js telegram-bot",
+    "telegram-test": "node index.js telegram-test",
+    "export-sessions": "node index.js export-sessions"
+  },
+  "keywords": [
+    "epic-games",
+    "free-games",
+    "playwright",
+    "google-sheets",
+    "automation"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "playwright": "^1.44.1"
+  }
+}

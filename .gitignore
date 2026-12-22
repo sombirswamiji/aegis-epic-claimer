@@ -1,0 +1,17 @@
+# Dependencies & local portable binaries
+node/
+node_modules/
+zip/
+*.zip
+
+# Sensitive session data, cookies & secrets
+sessions/
+.env
+.env.local
+cloud-sessions-secret.txt
+listener.pid
+
+# Debug screenshots & temp outputs
+*.png
+*.log
+github-upload/
